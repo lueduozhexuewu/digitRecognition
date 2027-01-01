@@ -11,6 +11,7 @@
 - 数据来源：`num1to6dataset`（`images/train` 4151 张、`images/test` 591 张，640×480 JPEG 照片；6 类数字 1–6；训练集/测试集约 8:2）。
 - 代码仓库：`digitRecognition`（YOLOv5，ultralytics 8.3.202）。
 - 个人仓库：https://github.com/lueduozhexuewu/digitRecognition ；https://github.com/lueduozhexuewu/num1to6dataset
+- Pull Request：https://github.com/dusgroup/num1to6dataset/pull/71 （`2023111037 高佳豪 图片标签`，修复 39 个测试集标签）
 - 本次实际完成的工作：环境配置 → 用 LabelImg 检查/标注测试集图像 → 用 Git 提交标注并整理训练脚本 → 从零训练 100 轮 YOLOv5s → `val.py` 评估、`detect.py` 推理 591 张测试图、`get_FPS.py` 测速 → 逐目标对比预测框与标注框 → 发现并修复标签问题后重新评价（改进实验）。
 
 ## 2. 环境配置
@@ -167,8 +168,8 @@
 - 需要上传的文件列表：`report.md`、`report-pics/*.png|jpg`、`requirements.txt`、`requirements.md`、`runs/train/YOLOv5/YOLOv5/`（`weights/best.pt`、`results.csv`、`results.png`、`confusion_matrix.png`、`args.yaml` 等）、`runs/test/yolov5s/`、`runs/detect/detect/`、修改后的 `val.py`、`detect.py`、`get_FPS.py`、新增 `val_clean.py`。
 - 备份/提交说明（Git 与 GitHub 操作，按 README 流程执行）：
   - Fork 上游两个仓库到 `lueduozhexuewu`，`git clone` 到本地；
-  - `num1to6dataset`：`git checkout -b 2023111037` → 修复 `labels/test` 的 39 个异常标签 → `git add labels/test` → `git commit -m "2023111037, 图片标签"`（commit `e037e65`）→ 待 `git push origin 2023111037` 后在 GitHub 创建 Pull Request；合并后 `git checkout main`、`git branch -D 2023111037`、`git pull`；
-  - `digitRecognition`：提交训练/验证/检测结果与报告（`git add -A` → `git commit` → `git push`）；
+  - `num1to6dataset`：`git checkout -b 2023111037` → 修复 `labels/test` 的 39 个异常标签 → `git add labels/test` → `git commit -m "2023111037, 图片标签"`（commit `e037e65`）→ `git push origin 2023111037` 后在 GitHub 创建 Pull Request #71（https://github.com/dusgroup/num1to6dataset/pull/71）；合并后 `git checkout main`、`git branch -D 2023111037`、`git pull`；
+  - `digitRecognition`：提交训练/验证/检测结果与报告（`git add -A` → `git commit` → `git push`）；仓库 Actions 的 `Autograde Report and Runs` 在推送后自动运行并通过，记录见 https://github.com/lueduozhexuewu/digitRecognition/actions ；
   - 关键操作截图：
 
     ![clone / branch / checkout](report-pics/git-clone-branch.png)

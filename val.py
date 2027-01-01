@@ -1,4 +1,4 @@
-import warnings
+﻿import warnings
 warnings.filterwarnings('ignore')
 import os
 import numpy as np
@@ -12,7 +12,7 @@ def get_weight_size(path):
     return f'{stats.st_size / 1024 / 1024:.1f}'
 
 if __name__ == '__main__':
-    model_path = 'runs/train/yolov5s/weights/best.pt'
+    model_path = 'runs/train/YOLOv5/YOLOv5/weights/best.pt'
     model = YOLO(model_path) # 选择训练好的权重路径
     result = model.val(data='../num1to6dataset/data.yaml',
                         split='test', # split可以选择train、test、test 根据自己的数据集情况来选择.
@@ -84,3 +84,4 @@ if __name__ == '__main__':
         print('-'*20, f'结果已保存至{result.save_dir}/paper_data.txt...', '-'*20)
         print('-'*20, f'结果已保存至{result.save_dir}/paper_data.txt...', '-'*20)
         print('-'*20, f'结果已保存至{result.save_dir}/paper_data.txt...', '-'*20)
+

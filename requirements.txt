@@ -1,0 +1,18 @@
+# 运行 digitRecognition（YOLOv5）所需依赖
+# 环境：Python 3.10+（本机 3.12.10），GPU 驱动支持 CUDA 12.1
+# PyTorch 的安装（cu121 版本）：
+#   pip install torch==2.5.1+cu121 torchvision==0.20.1+cu121 -f https://mirrors.aliyun.com/pytorch-wheels/cu121/
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.3.202
+ultralytics-thop==2.2.7
+numpy==2.6.0
+opencv-python==5.1.0.95
+pillow==13.0.0
+PyYAML==6.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+psutil==7.2.2
+requests==2.34.2
+tqdm==4.70.2
+prettytable==3.19.0

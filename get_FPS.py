@@ -1,4 +1,4 @@
-import warnings
+﻿import warnings
 warnings.filterwarnings('ignore')
 import argparse
 import logging
@@ -25,7 +25,7 @@ from tqdm import tqdm
 
 from ultralytics import YOLO
 from ultralytics.utils.torch_utils import select_device
-from ultralytics.nn.tasks import attempt_load_weights
+from ultralytics.nn.tasks import load_checkpoint
 
 def get_weight_size(path):
     stats = os.stat(path)
@@ -47,7 +47,7 @@ if __name__ == '__main__':
     # Model
     weights = opt.weights
     if weights.endswith('.pt'):
-        model = attempt_load_weights(weights, device=device, fuse=True)
+        model, _ckpt = load_checkpoint(weights, device=device, fuse=True)
         print(f'Loaded {weights}')  # report
     else:
         model = YOLO(weights).model
@@ -86,3 +86,4 @@ if __name__ == '__main__':
         print(f'model weights:{opt.weights} size:{get_weight_size(opt.weights)}M (bs:{opt.batch})Latency:{infer_time_per_image:.5f}s +- {std_time:.5f}s fps:{1 / infer_time_per_image:.1f}')
     else:
         print(f'model yaml:{opt.weights} (bs:{opt.batch})Latency:{infer_time_per_image:.5f}s +- {std_time:.5f}s fps:{1 / infer_time_per_image:.1f}')
+
